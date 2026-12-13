@@ -1,0 +1,4080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchKit — Basic Coming Soon Page Showcase</title>
+<style>
+:root {
+  --bg: #080809;
+  --surface: #111114;
+  --text: #ffffff;
+  --muted: #888891;
+  --dim: #52525b;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #96bf48;
+  --font-h: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  --font-b: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  --hero-size: 3.8rem;
+  --title-size: 2.8rem;
+  --body-size: 16px;
+  --btn-radius: 999px;
+  --cat-accent: #96bf48;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-b);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -20vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  max-width: 1400px;
+  height: 60vh;
+  background: radial-gradient(ellipse at center, #96bf4814 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 56px;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 1024px) { .wrap { padding: 0 36px; } }
+@media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 8, 9, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+.logo-mark svg { width: 18px; height: 18px; fill: #000; }
+.brand-name {
+  font-family: var(--font-h);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(0, 242, 170, 0.1);
+  border: 1px solid rgba(0, 242, 170, 0.25);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .2s;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.nav-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.nav-link.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #080809;
+  text-decoration: none;
+  font-family: var(--font-h);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  transition: all .2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+}
+.cta-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.25);
+}
+
+.category-hero-section {
+  padding: 60px 0 40px;
+}
+.cat-hero-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 48px 52px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+.cat-hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cat-accent), transparent);
+  opacity: 0.85;
+}
+.cat-hero-card.tier-basic {
+  --cat-accent: #00f2aa;
+  background: radial-gradient(circle at top left, rgba(0, 242, 170, 0.07) 0%, rgba(255, 255, 255, 0.01) 60%), rgba(12, 12, 15, 0.9);
+  border-color: rgba(0, 242, 170, 0.22);
+}
+.cat-hero-card.tier-standard {
+  --cat-accent: #38bdf8;
+  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08) 0%, rgba(255, 255, 255, 0.01) 60%), rgba(12, 12, 15, 0.9);
+  border-color: rgba(56, 189, 248, 0.22);
+}
+.cat-hero-card.tier-premium {
+  --cat-accent: #ffd166;
+  background: radial-gradient(circle at top left, rgba(255, 209, 102, 0.09) 0%, rgba(255, 255, 255, 0.01) 60%), rgba(12, 12, 15, 0.9);
+  border-color: rgba(255, 209, 102, 0.25);
+}
+
+.cat-hero-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.cat-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  color: var(--cat-accent);
+  background: rgba(255, 255, 255, 0.04);
+}
+.cat-hero-count {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cat-hero-main {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .cat-hero-main { grid-template-columns: 1fr; gap: 28px; }
+  .cat-hero-card { padding: 32px 24px; }
+}
+.cat-hero-title {
+  font-family: var(--font-h);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0 0 12px;
+  line-height: 1.1;
+}
+.cat-hero-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 22px;
+  max-width: 580px;
+}
+.cat-hero-price-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cat-hero-price-val {
+  font-family: var(--font-h);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--cat-accent);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.cat-hero-price-sub {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cat-hero-features-box {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 24px 28px;
+}
+.cat-feat-box-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.cat-feat-box-title svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--cat-accent);
+  fill: none;
+  stroke-width: 2;
+}
+.cat-feat-pill-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cat-feat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+.cat-feat-pill::before {
+  content: "✓";
+  color: var(--cat-accent);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.cat-nav-wrapper {
+  margin: 36px 0 48px;
+}
+.cat-nav-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 768px) {
+  .cat-nav-pills { grid-template-columns: 1fr; }
+}
+.cat-nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(18, 18, 22, 0.65);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--muted);
+  transition: all .2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cat-nav-tab:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+.cat-nav-tab.active {
+  color: #ffffff;
+  border-color: var(--cat-tab-accent, #00f2aa);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--cat-tab-accent, #00f2aa);
+}
+.cat-nav-tab.tier-basic { --cat-tab-accent: #00f2aa; }
+.cat-nav-tab.tier-standard { --cat-tab-accent: #38bdf8; }
+.cat-nav-tab.tier-premium { --cat-tab-accent: #ffd166; }
+.cat-nav-icon { font-size: 22px; }
+.cat-nav-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cat-nav-title {
+  font-family: var(--font-h);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.cat-nav-badge {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.cat-nav-tab.active .cat-nav-badge {
+  color: var(--cat-tab-accent);
+  font-weight: 600;
+}
+
+.directory-section {
+  margin: 30px 0 60px;
+  background: rgba(18, 18, 22, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 30px;
+}
+.directory-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.section-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.directory-title {
+  font-family: var(--font-h);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2px;
+}
+.directory-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+.directory-table-wrap { overflow-x: auto; }
+.directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.directory-table th {
+  text-align: left;
+  padding: 10px 14px;
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+}
+.directory-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+.dir-row { cursor: pointer; transition: background .15s; }
+.dir-row:hover { background: rgba(255, 255, 255, 0.04); }
+.dir-num-cell { font-family: monospace; color: var(--dim); font-size: 12px; }
+.dir-name-wrap { display: flex; align-items: center; gap: 10px; }
+.dir-name-link {
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.dir-name-link:hover { color: var(--accent); }
+.accent-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dir-cat-badge { font-size: 12px; color: var(--muted); }
+.dir-tier-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.dir-tier-pill.tier-basic { color: #00f2aa; background: rgba(0, 242, 170, 0.1); border: 1px solid rgba(0, 242, 170, 0.25); }
+.dir-tier-pill.tier-standard { color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); }
+.dir-tier-pill.tier-premium { color: #ffd166; background: rgba(255, 209, 102, 0.12); border: 1px solid rgba(255, 209, 102, 0.35); }
+.dir-actions-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.dir-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+.dir-scroll-btn:hover {
+  background: rgba(0, 242, 170, 0.15);
+  border-color: rgba(0, 242, 170, 0.4);
+  color: #00f2aa;
+  transform: translateY(-1px);
+}
+.dir-scroll-btn svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+.dir-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.dir-demo-btn:hover { background: #ffffff; color: #080809; }
+.dir-demo-btn svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+
+.template-item {
+  padding: 80px 0 100px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  scroll-margin-top: 96px;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+@keyframes targetPulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(0, 242, 170, 0.7); }
+  40% { box-shadow: 0 0 40px 10px rgba(0, 242, 170, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 242, 170, 0); }
+}
+.template-item.highlight-target-pulse {
+  animation: targetPulseGlow 1.8s ease;
+  border-color: rgba(0, 242, 170, 0.5) !important;
+}
+
+/* Private Owner Analytics HUD (Invisible to public visitors) */
+.lk-owner-hud {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  background: rgba(14, 14, 18, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 242, 170, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 242, 170, 0.15);
+  padding: 14px 18px;
+  max-width: 320px;
+  width: calc(100vw - 48px);
+  color: #ffffff;
+  font-family: var(--font-b);
+  font-size: 12px;
+  display: none;
+  animation: lkHudSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes lkHudSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lk-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.lk-hud-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+}
+.lk-hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+.lk-hud-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(0, 242, 170, 0.15);
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+.lk-hud-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.lk-hud-close:hover { color: #fff; }
+.lk-hud-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.lk-hud-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 6px 8px;
+  text-align: center;
+}
+.lk-hud-stat-num {
+  display: block;
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.lk-hud-stat-lbl {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.lk-hud-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--dim);
+}
+.lk-hud-editor-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+.lk-hud-editor-link:hover { opacity: 0.8; }
+.template-item:last-child { border-bottom: none; }
+
+.item-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.item-head-left { display: flex; align-items: center; gap: 24px; }
+.outline-num {
+  font-family: var(--font-h);
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+.item-title {
+  font-family: var(--font-h);
+  font-size: var(--title-size);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.item-category-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: var(--btn-radius);
+}
+.item-category-tag.tier-basic {
+  background: rgba(0, 242, 170, 0.1);
+  color: #00f2aa;
+  border: 1px solid rgba(0, 242, 170, 0.3);
+}
+.item-category-tag.tier-standard {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+.item-category-tag.tier-premium {
+  background: rgba(255, 209, 102, 0.12);
+  color: #ffd166;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.2);
+}
+.item-price-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: var(--btn-radius);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: var(--font-h);
+  font-size: 16px;
+  font-weight: 800;
+}
+.demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #080809;
+  text-decoration: none;
+  font-family: var(--font-h);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 10px 22px;
+  border-radius: var(--btn-radius);
+  transition: all .2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.15);
+}
+.demo-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+}
+.demo-btn svg { width: 14px; height: 14px; }
+
+.device-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto 56px;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
+}
+
+.frame-lap {
+  position: absolute;
+  left: 0;
+  top: 5%;
+  width: 68%;
+  z-index: 1;
+}
+.lap-lid {
+  background: #1e1e24;
+  border-radius: 12px 12px 2px 2px;
+  padding: 9px 9px 12px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.lap-screen {
+  aspect-ratio: 16 / 10;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+.lap-base {
+  height: 12px;
+  background: linear-gradient(180deg, #2a2a32 0%, #17171c 100%);
+  border-radius: 0 0 14px 14px;
+  position: relative;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.lap-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: #0a0a0d;
+  border-radius: 0 0 4px 4px;
+}
+
+.frame-tab {
+  position: absolute;
+  right: 14%;
+  bottom: 0%;
+  width: 29%;
+  z-index: 2;
+}
+.tab-bz {
+  background: #18181d;
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: -15px 25px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.tab-screen {
+  aspect-ratio: 3 / 4;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.frame-ph {
+  position: absolute;
+  right: 0.5%;
+  bottom: -3%;
+  width: 17%;
+  z-index: 3;
+}
+.ph-bz {
+  background: #16161b;
+  border-radius: 26px;
+  padding: 7px;
+  box-shadow: -15px 30px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+.ph-screen {
+  aspect-ratio: 9 / 19.5;
+  background: #000;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.screen-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.screen-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center !important;
+  display: block;
+}
+
+.item-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.item-body.no-features {
+  display: block;
+  max-width: 820px;
+}
+.item-desc-col p {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: #d4d4d8;
+  margin-bottom: 22px;
+}
+.unique-highlights-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.unique-highlights-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--cat-accent);
+  margin-bottom: 10px;
+}
+.unique-badge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.unique-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.device-tags {
+  display: flex;
+  gap: 8px;
+}
+.device-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dim);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.item-features-col {
+  background: rgba(18, 18, 22, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 28px;
+}
+.features-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.features-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.features-head-title svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--t-accent);
+  fill: none;
+  stroke-width: 2;
+}
+.features-badge-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--dim);
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.feat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #e4e4e7;
+}
+.feat-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--t-accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.feat-check svg {
+  width: 9px;
+  height: 9px;
+  stroke: var(--t-accent);
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 80px 0 50px;
+  margin-top: 60px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.01) 100%);
+}
+.footer-cta-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 56px 40px;
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 60px;
+}
+.footer-cta-box h2 {
+  font-family: var(--font-h);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.footer-cta-box p {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+.footer-guarantees {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.guarantee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: #e4e4e7;
+}
+.guarantee-pill svg {
+  width: 12px;
+  height: 12px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 2.5;
+}
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(18, 18, 22, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: var(--font-h);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: all .25s ease;
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background: #ffffff;
+  color: #080809;
+}
+.back-to-top svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+}
+
+@media (max-width: 900px) {
+  .item-body { grid-template-columns: 1fr; gap: 28px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .frame-lap { width: 72%; }
+  .frame-tab { width: 30%; right: 10%; }
+  .frame-ph { width: 18%; }
+}
+@media (max-width: 640px) {
+  .outline-num { font-size: 60px; }
+  .item-head { flex-direction: column; align-items: flex-start; }
+  .demo-btn { width: 100%; justify-content: center; }
+}
+
+
+/* Grand Studio Hero & Offerings Grid */
+.studio-hero {
+  padding: 80px 0 50px;
+  position: relative;
+}
+.studio-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #00f2aa;
+  background: rgba(0, 242, 170, 0.08);
+  border: 1px solid rgba(0, 242, 170, 0.25);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00f2aa;
+  box-shadow: 0 0 10px #00f2aa;
+  display: inline-block;
+}
+.studio-hero-title {
+  font-family: var(--font-h);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  max-width: 1000px;
+  margin-bottom: 22px;
+  color: #ffffff;
+}
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 30%, #00f2aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.studio-hero-desc {
+  font-size: 18.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 760px;
+  margin-bottom: 44px;
+}
+.studio-offerings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+@media (max-width: 640px) {
+  .studio-offerings-grid { grid-template-columns: 1fr; }
+}
+.sim-screen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #16161b 0%, #080809 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  text-align: center;
+}
+.sim-title {
+  font-family: var(--font-h);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+.offering-card {
+  background: rgba(18, 18, 22, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 26px;
+  transition: all .2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+.offering-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+}
+.offering-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+.offering-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+.offering-card h4 {
+  font-family: var(--font-h);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.offering-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+.studio-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.studio-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.studio-stat .stat-num {
+  font-family: var(--font-h);
+  font-size: 34px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+.studio-stat .stat-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--dim);
+}
+
+/* Rich Simulated Mockup Screen Fallback */
+.sim-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 20px;
+  overflow: hidden;
+  user-select: none;
+}
+.sim-glow {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  filter: blur(24px);
+}
+.sim-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+.sim-logo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.sim-logo-txt {
+  font-family: var(--font-h);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0.85;
+}
+.sim-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.sim-kicker {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.sim-title {
+  font-family: var(--font-h);
+  font-size: clamp(13px, 2.2cqw, 18px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #ffffff;
+  max-width: 90%;
+  margin-bottom: 10px;
+}
+.sim-timer {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.sim-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  padding: 3px 6px;
+  min-width: 28px;
+}
+.sim-val {
+  font-family: var(--font-h);
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+.sim-lbl {
+  font-size: 7.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.sim-form {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 3px 4px 3px 10px;
+  max-width: 210px;
+  width: 90%;
+}
+.sim-input {
+  font-size: 9.5px;
+  color: var(--muted);
+  flex: 1;
+  text-align: left;
+}
+.sim-btn {
+  font-family: var(--font-h);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-row">
+      <a href="index.html" class="brand">
+        <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z"/></svg></div>
+        <span class="brand-name">LaunchKit</span>
+        <span class="brand-badge">STUDIO</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="index.html" class="nav-link active">Basic</a>
+        <a href="standard.html" class="nav-link ">Standard</a>
+        <a href="premium.html" class="nav-link ">Premium</a>
+        <a href="https://www.fiverr.com/aeronaughtycal/set-up-shopify-store-coming-soon-page" target="_blank" rel="noopener noreferrer" class="cta-btn">Order on Fiverr ↗</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  
+          <section class="studio-hero">
+            <div class="studio-hero-tag">
+              <span class="live-dot"></span>
+              <span>Coming Soon Portfolio</span>
+            </div>
+            <h1 class="studio-hero-title">
+              Launch pages that make the wait worth it.
+            </h1>
+            <p class="studio-hero-desc">
+              Premium, fully responsive coming-soon pages — each one tailored with your logo, imagery, launch date and links. Explore the collection and open any live demo.
+            </p>
+
+            <div class="studio-offerings-grid">
+              
+            <div class="offering-card">
+              <div class="offering-icon" style="background:rgba(0, 242, 170, 0.12);color:#00f2aa">
+                <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h4>High-Conversion Waitlists</h4>
+              <p>Clean lead capture forms with instant confirmation, live counter badges, and early-access incentive triggers.</p>
+            </div>
+          
+            <div class="offering-card">
+              <div class="offering-icon" style="background:rgba(56, 189, 248, 0.12);color:#38bdf8">
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <h4>Multi-Device Precision</h4>
+              <p>Pixel-perfect responsive architecture calibrated across desktop (16:10), tablet (3:4), and mobile (9:19.5).</p>
+            </div>
+          
+            <div class="offering-card">
+              <div class="offering-icon" style="background:rgba(255, 209, 102, 0.12);color:#ffd166">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <h4>Cinematic Aesthetics</h4>
+              <p>Luminous dark-mode noir aesthetic featuring overlays, full-screen video background, animations and gradients.</p>
+            </div>
+          
+            <div class="offering-card">
+              <div class="offering-icon" style="background:rgba(192, 132, 252, 0.12);color:#c084fc">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h4>Pre-Launch Urgency</h4>
+              <p>Precision real-time countdown timers, "Add to Calendar" (Google/iCal), and interactive capability grids.</p>
+            </div>
+          
+            <div class="offering-card">
+              <div class="offering-icon" style="background:rgba(251, 113, 133, 0.12);color:#fb7185">
+                <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <h4>Sub-0.1s Pure Performance</h4>
+              <p>Zero heavy frameworks. Pure lightweight vanilla HTML, CSS, and JS for maximum 100/100 Lighthouse performance.</p>
+            </div>
+          
+            <div class="offering-card">
+              <div class="offering-icon" style="background:rgba(52, 211, 153, 0.12);color:#34d399">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7.5" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+              </div>
+              <h4>Turnkey Fiverr Delivery</h4>
+              <p>Fast 24–48h custom configuration on Fiverr: branded with your logo, color palette, custom domain, and copy.</p>
+            </div>
+          
+            <div class="offering-card">
+              <div class="offering-icon" style="background:rgba(0, 242, 170, 0.12);color:#00f2aa">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <h4>Out-of-the box features</h4>
+              <p>Equipped with out of the box features including social proof counter, add to calendar buttons and quick contact, the pages are worth the wait</p>
+            </div>
+          
+            <div class="offering-card">
+              <div class="offering-icon" style="background:rgba(0, 242, 170, 0.12);color:#00f2aa">
+                <svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </div>
+              <h4>Interactive and Dynamic</h4>
+              <p>Checkout our premium templates to check some interactive and dynamic features including prebook, hotspots and unique style layouts that will make your visitors to love at first sight.</p>
+            </div>
+          
+            </div>
+
+            <div class="studio-stats-row">
+              
+          <div class="studio-stat">
+            <span class="stat-num">21</span>
+            <span class="stat-lbl">Curated Launch Kits</span>
+          </div>
+        
+          <div class="studio-stat">
+            <span class="stat-num">3</span>
+            <span class="stat-lbl">Distinct Package Tiers</span>
+          </div>
+        
+          <div class="studio-stat">
+            <span class="stat-num">10</span>
+            <span class="stat-lbl">Target Industries</span>
+          </div>
+        
+          <div class="studio-stat">
+            <span class="stat-num">< 0.1s</span>
+            <span class="stat-lbl">Load Time</span>
+          </div>
+        
+            </div>
+          </section>
+        
+  <section class="category-hero-section" id="category-basic">
+    <div class="cat-hero-card tier-basic">
+      <div class="cat-hero-badge-row">
+        <span class="cat-hero-pill">TIER 01 · ESSENTIAL LAUNCH</span>
+        <span class="cat-hero-count">10 Templates in this Category</span>
+      </div>
+      <div class="cat-hero-main" style="">
+        <div>
+          <h1 class="cat-hero-title">Basic Launch Kits</h1>
+          <p class="cat-hero-desc">Lightweight, laser-focused coming soon pages built for instant deployment. Ideal for domain parking, pre-seed startups, and solo creators needing a high-converting waitlist live in minutes.</p>
+          <div class="cat-hero-price-kicker">
+            <span class="cat-hero-price-val">$30</span>
+            <span class="cat-hero-price-sub">per template</span>
+          </div>
+        </div>
+        
+        <div class="cat-hero-features-box">
+          <div class="cat-feat-box-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            <span>Included in all Basic Launch Kits</span>
+          </div>
+          <div class="cat-feat-pill-grid">
+            <span class="cat-feat-pill">Responsive multi-device layout</span><span class="cat-feat-pill">Live countdown timer</span><span class="cat-feat-pill">Email subscription & waitlist</span><span class="cat-feat-pill">SEO & social share meta tags</span><span class="cat-feat-pill">Custom brand logo & mark</span><span class="cat-feat-pill">Social media links</span><span class="cat-feat-pill">Google fonts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="cat-nav-wrapper">
+          <div class="cat-nav-pills">
+            <a href="index.html" class="cat-nav-tab tier-basic active">
+              <span class="cat-nav-icon">⚡</span>
+              <div class="cat-nav-text">
+                <span class="cat-nav-title">Basic Launch Kits</span>
+                <span class="cat-nav-badge">10 Templates</span>
+              </div>
+            </a>
+            <a href="standard.html" class="cat-nav-tab tier-standard ">
+              <span class="cat-nav-icon">🚀</span>
+              <div class="cat-nav-text">
+                <span class="cat-nav-title">Standard Launch Kits</span>
+                <span class="cat-nav-badge">5 Templates</span>
+              </div>
+            </a>
+            <a href="premium.html" class="cat-nav-tab tier-premium ">
+              <span class="cat-nav-icon">👑</span>
+              <div class="cat-nav-text">
+                <span class="cat-nav-title">Premium Launch Kits</span>
+                <span class="cat-nav-badge">6 Templates</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      
+    
+        <div class="directory-section" id="directory-section">
+          <div class="directory-head">
+            <div>
+              <span class="section-kicker">Quick Navigation</span>
+              <h3 class="directory-title">Basic Templates Directory</h3>
+            </div>
+            <span class="directory-count">10 Templates in this category</span>
+          </div>
+          <div class="directory-table-wrap">
+            <table class="directory-table">
+              <thead>
+                <tr>
+                  <th style="width:60px">#</th>
+                  <th>Template</th>
+                  <th>Industry</th>
+                  <th>Category Tier</th>
+                  <th>Price</th>
+                  <th style="text-align:right">Preview</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+          <tr class="dir-row" data-tid="LKS-01" onclick="scrollToTemplate('LKS-01', event);">
+            <td class="dir-num-cell">01</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LKS-01" class="dir-name-link" onclick="scrollToTemplate('LKS-01', event);" title="Scroll to North">
+                  <span class="accent-dot" style="background:#00f2aa;color:#00f2aa"></span>
+                  <strong>North</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">General</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LKS-01" class="dir-scroll-btn" onclick="scrollToTemplate('LKS-01', event);" title="Scroll to North showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/north/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-02" onclick="scrollToTemplate('LK-02', event);">
+            <td class="dir-num-cell">02</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-02" class="dir-name-link" onclick="scrollToTemplate('LK-02', event);" title="Scroll to Bloom">
+                  <span class="accent-dot" style="background:#f78d74;color:#f78d74"></span>
+                  <strong>Bloom</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">Beauty & Wellness</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-02" class="dir-scroll-btn" onclick="scrollToTemplate('LK-02', event);" title="Scroll to Bloom showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/bloom/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-20" onclick="scrollToTemplate('LK-20', event);">
+            <td class="dir-num-cell">03</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-20" class="dir-name-link" onclick="scrollToTemplate('LK-20', event);" title="Scroll to Riff">
+                  <span class="accent-dot" style="background:#00f2aa;color:#00f2aa"></span>
+                  <strong>Riff</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">Tech & SaaS</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-20" class="dir-scroll-btn" onclick="scrollToTemplate('LK-20', event);" title="Scroll to Riff showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/riff/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-03" onclick="scrollToTemplate('LK-03', event);">
+            <td class="dir-num-cell">04</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-03" class="dir-name-link" onclick="scrollToTemplate('LK-03', event);" title="Scroll to Apex">
+                  <span class="accent-dot" style="background:#f59e0b;color:#f59e0b"></span>
+                  <strong>Apex</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">Automotive & EV Concept</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-03" class="dir-scroll-btn" onclick="scrollToTemplate('LK-03', event);" title="Scroll to Apex showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/apex/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-20" onclick="scrollToTemplate('LK-20', event);">
+            <td class="dir-num-cell">05</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-20" class="dir-name-link" onclick="scrollToTemplate('LK-20', event);" title="Scroll to Aurea">
+                  <span class="accent-dot" style="background:#00f2aa;color:#00f2aa"></span>
+                  <strong>Aurea</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">General</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-20" class="dir-scroll-btn" onclick="scrollToTemplate('LK-20', event);" title="Scroll to Aurea showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/aurea/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-04" onclick="scrollToTemplate('LK-04', event);">
+            <td class="dir-num-cell">06</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-04" class="dir-name-link" onclick="scrollToTemplate('LK-04', event);" title="Scroll to Table">
+                  <span class="accent-dot" style="background:#c8a261;color:#c8a261"></span>
+                  <strong>Table</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">Restaurant & Hospitality</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-04" class="dir-scroll-btn" onclick="scrollToTemplate('LK-04', event);" title="Scroll to Table showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/table/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-05" onclick="scrollToTemplate('LK-05', event);">
+            <td class="dir-num-cell">07</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-05" class="dir-name-link" onclick="scrollToTemplate('LK-05', event);" title="Scroll to Signal">
+                  <span class="accent-dot" style="background:#6366f1;color:#6366f1"></span>
+                  <strong>Signal</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">Fintech & Banking</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-05" class="dir-scroll-btn" onclick="scrollToTemplate('LK-05', event);" title="Scroll to Signal showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/signal/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-20" onclick="scrollToTemplate('LK-20', event);">
+            <td class="dir-num-cell">08</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-20" class="dir-name-link" onclick="scrollToTemplate('LK-20', event);" title="Scroll to The Muse">
+                  <span class="accent-dot" style="background:#00f2aa;color:#00f2aa"></span>
+                  <strong>The Muse</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">Tech & SaaS</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-20" class="dir-scroll-btn" onclick="scrollToTemplate('LK-20', event);" title="Scroll to The Muse showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/the-muse/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-07" onclick="scrollToTemplate('LK-07', event);">
+            <td class="dir-num-cell">09</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-07" class="dir-name-link" onclick="scrollToTemplate('LK-07', event);" title="Scroll to Vector Labs">
+                  <span class="accent-dot" style="background:#38bdf8;color:#38bdf8"></span>
+                  <strong>Vector Labs</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">Aerospace & Deep Tech</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-07" class="dir-scroll-btn" onclick="scrollToTemplate('LK-07', event);" title="Scroll to Vector Labs showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/vector-labs/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+          <tr class="dir-row" data-tid="LK-08" onclick="scrollToTemplate('LK-08', event);">
+            <td class="dir-num-cell">10</td>
+            <td>
+              <div class="dir-name-wrap">
+                <a href="#template-LK-08" class="dir-name-link" onclick="scrollToTemplate('LK-08', event);" title="Scroll to New Horizons">
+                  <span class="accent-dot" style="background:#ec4899;color:#ec4899"></span>
+                  <strong>New Horizons</strong>
+                </a>
+              </div>
+            </td>
+            <td><span class="dir-cat-badge">Design Studio & Agency</span></td>
+            <td><span class="dir-tier-pill tier-basic">Basic</span></td>
+            <td><span class="dir-tier-pill" style="background:rgba(255,255,255,0.06);font-family:monospace;font-size:11px">$30</span></td>
+            <td style="text-align:right">
+              <div class="dir-actions-cell">
+                <a href="#template-LK-08" class="dir-scroll-btn" onclick="scrollToTemplate('LK-08', event);" title="Scroll to New Horizons showcase card">
+                  <span>View</span>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="templates/new-horizons/index.html" target="_blank" rel="noopener noreferrer" class="dir-demo-btn" onclick="event.stopPropagation();" title="Open live template demo in new tab">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+              </div>
+            </td>
+          </tr>
+        
+              </tbody>
+            </table>
+          </div>
+        </div>
+      
+  </section>
+
+  <div class="templates-showcase-container">
+    
+          <section id="template-LKS-01" data-template-id="LKS-01" data-slug="north" data-number="01" class="template-item" style="--t-accent:#00f2aa;--t-ink:#04150e;">
+            <span id="north" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-north" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-01" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">01</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#00f2aa;color:#00f2aa"></span>
+                    <span>LKS-01 · General</span>
+                  </div>
+                  <h2 class="item-title">North</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/north/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/north/screenshots/desktop.png" alt="North Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">North</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">General</div>
+              <div class="sim-title">Something brilliant is on the horizon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/north/screenshots/tablet.png" alt="North Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">North</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">General</div>
+              <div class="sim-title">Something brilliant is on the horizon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/north/screenshots/mobile.png" alt="North Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">North</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">General</div>
+              <div class="sim-title">Something brilliant is on the horizon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>A luminous, aurora-lit launch page for modern SaaS & cloud platforms. Soft glowing gradients, floating particles, and a precision countdown build anticipation.</p>
+                
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom background image</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Features & Services grid</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Entrance animations</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Consent checkbox</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social proof counter</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Video background support</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">FAQ accordion</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Google fonts</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Dynamic progress bar</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Quick contact</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-02" data-template-id="LK-02" data-slug="bloom" data-number="02" class="template-item" style="--t-accent:#f78d74;--t-ink:#200e0a;">
+            <span id="bloom" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-bloom" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-02" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">02</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#f78d74;color:#f78d74"></span>
+                    <span>LK-02 · Beauty & Wellness</span>
+                  </div>
+                  <h2 class="item-title">Bloom</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/bloom/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/bloom/screenshots/desktop.png" alt="Bloom Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #200e0a 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #f78d7428 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#f78d74"></span>
+              <span class="sim-logo-txt">Bloom</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#f78d74">Beauty & Wellness</div>
+              <div class="sim-title">Beauty, rebloomed.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#f78d74;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/bloom/screenshots/tablet.png" alt="Bloom Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #200e0a 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #f78d7428 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#f78d74"></span>
+              <span class="sim-logo-txt">Bloom</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#f78d74">Beauty & Wellness</div>
+              <div class="sim-title">Beauty, rebloomed.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#f78d74;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/bloom/screenshots/mobile.png" alt="Bloom Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #200e0a 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #f78d7428 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#f78d74"></span>
+              <span class="sim-logo-txt">Bloom</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#f78d74">Beauty & Wellness</div>
+              <div class="sim-title">Beauty, rebloomed.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#f78d74;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>An airy split-screen layout for salons, skincare and wellness brands — pairing a soft visual panel with elegant serif typography and gallery preview.</p>
+                
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social proof counter</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom background image</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Animated gradient background</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Entrance animations</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Google fonts</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Video background support</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">FAQ accordion</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Features & Services grid</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-20" data-template-id="LK-20" data-slug="riff" data-number="03" class="template-item" style="--t-accent:#00f2aa;--t-ink:#04150e;">
+            <span id="riff" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-riff" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-03" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">03</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#00f2aa;color:#00f2aa"></span>
+                    <span>LK-20 · Tech & SaaS</span>
+                  </div>
+                  <h2 class="item-title">Riff</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/riff/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/riff/screenshots/desktop.png" alt="Riff Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">Riff</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">Tech & SaaS</div>
+              <div class="sim-title">Riff is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/riff/screenshots/tablet.png" alt="Riff Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">Riff</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">Tech & SaaS</div>
+              <div class="sim-title">Riff is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/riff/screenshots/mobile.png" alt="Riff Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">Riff</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">Tech & SaaS</div>
+              <div class="sim-title">Riff is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>High-converting coming soon launch kit configured with responsive layouts, countdown timer, and lead capture waitlist.</p>
+                
+                <div class="unique-highlights-box">
+                  <span class="unique-highlights-label">Unique Template Capabilities:</span>
+                  <div class="unique-badge-grid"><span class="unique-badge">★ Responsive Multi-Device</span><span class="unique-badge">★ Instant Lead Capture</span><span class="unique-badge">★ Pre-Launch Countdown</span></div>
+                </div>
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">SEO & social share meta tags</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-03" data-template-id="LK-03" data-slug="apex" data-number="04" class="template-item" style="--t-accent:#f59e0b;--t-ink:#1e1302;">
+            <span id="apex" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-apex" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-04" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">04</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#f59e0b;color:#f59e0b"></span>
+                    <span>LK-03 · Automotive & EV Concept</span>
+                  </div>
+                  <h2 class="item-title">Apex</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/apex/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/apex/screenshots/desktop.png" alt="Apex Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #1e1302 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #f59e0b28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#f59e0b"></span>
+              <span class="sim-logo-txt">Apex</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#f59e0b">Automotive & EV Concept</div>
+              <div class="sim-title">Fire up. Opening this winter.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#f59e0b;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/apex/screenshots/tablet.png" alt="Apex Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #1e1302 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #f59e0b28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#f59e0b"></span>
+              <span class="sim-logo-txt">Apex</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#f59e0b">Automotive & EV Concept</div>
+              <div class="sim-title">Fire up. Opening this winter.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#f59e0b;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/apex/screenshots/mobile.png" alt="Apex Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #1e1302 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #f59e0b28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#f59e0b"></span>
+              <span class="sim-logo-txt">Apex</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#f59e0b">Automotive & EV Concept</div>
+              <div class="sim-title">Fire up. Opening this winter.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#f59e0b;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>A motorsport inspired template with background video. High-octane launch page with motorsport aesthetics.</p>
+                
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social proof counter</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom background image</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Animated gradient background</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Google fonts</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Features & Services grid</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Entrance animations</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Video background support</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">FAQ accordion</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Dynamic progress bar</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Quick contact</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-20" data-template-id="LK-20" data-slug="aurea" data-number="05" class="template-item" style="--t-accent:#00f2aa;--t-ink:#04150e;">
+            <span id="aurea" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-aurea" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-05" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">05</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#00f2aa;color:#00f2aa"></span>
+                    <span>LK-20 · General</span>
+                  </div>
+                  <h2 class="item-title">Aurea</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/aurea/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/aurea/screenshots/desktop.png" alt="Aurea Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">Aurea</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">General</div>
+              <div class="sim-title">Aurea is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/aurea/screenshots/tablet.png" alt="Aurea Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">Aurea</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">General</div>
+              <div class="sim-title">Aurea is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/aurea/screenshots/mobile.png" alt="Aurea Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">Aurea</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">General</div>
+              <div class="sim-title">Aurea is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>A minimalistic coming soon launch page with introduction text and configured with responsive layouts, countdown timer, social media icons and lead capture waitlist.</p>
+                
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom background image</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Features & Services grid</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Entrance animations</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social proof counter</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Video background support</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">FAQ accordion</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Google fonts</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Consent checkbox</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Dynamic progress bar</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Quick contact</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-04" data-template-id="LK-04" data-slug="table" data-number="06" class="template-item" style="--t-accent:#c8a261;--t-ink:#1b160b;">
+            <span id="table" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-table" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-06" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">06</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#c8a261;color:#c8a261"></span>
+                    <span>LK-04 · Restaurant & Hospitality</span>
+                  </div>
+                  <h2 class="item-title">Table</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/table/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/table/screenshots/desktop.png" alt="Table Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #1b160b 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #c8a26128 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#c8a261"></span>
+              <span class="sim-logo-txt">Table</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#c8a261">Restaurant & Hospitality</div>
+              <div class="sim-title">Spaces that endure.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#c8a261;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/table/screenshots/tablet.png" alt="Table Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #1b160b 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #c8a26128 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#c8a261"></span>
+              <span class="sim-logo-txt">Table</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#c8a261">Restaurant & Hospitality</div>
+              <div class="sim-title">Spaces that endure.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#c8a261;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/table/screenshots/mobile.png" alt="Table Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #1b160b 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #c8a26128 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#c8a261"></span>
+              <span class="sim-logo-txt">Table</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#c8a261">Restaurant & Hospitality</div>
+              <div class="sim-title">Spaces that endure.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#c8a261;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>A general coming-soon page with a full-screen photo slideshow and a ribbon countdown. "Something delicious is on its way" builds a reservation list. Ideal for restaurants and bistros.</p>
+                
+                <div class="unique-highlights-box">
+                  <span class="unique-highlights-label">Unique Template Capabilities:</span>
+                  <div class="unique-badge-grid"><span class="unique-badge">★ Background Slideshow</span></div>
+                </div>
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom background image</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Features & Services grid</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Google fonts</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Consent checkbox</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Image & media gallery preview</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Dynamic progress bar</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">FAQ accordion</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Video background support</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social proof counter</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-05" data-template-id="LK-05" data-slug="signal" data-number="07" class="template-item" style="--t-accent:#6366f1;--t-ink:#0b0c22;">
+            <span id="signal" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-signal" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-07" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">07</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#6366f1;color:#6366f1"></span>
+                    <span>LK-05 · Fintech & Banking</span>
+                  </div>
+                  <h2 class="item-title">Signal</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/signal/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/signal/screenshots/desktop.png" alt="Signal Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #0b0c22 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #6366f128 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#6366f1"></span>
+              <span class="sim-logo-txt">Signal</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#6366f1">Fintech & Banking</div>
+              <div class="sim-title">Next-gen money moves here.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#6366f1;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/signal/screenshots/tablet.png" alt="Signal Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #0b0c22 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #6366f128 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#6366f1"></span>
+              <span class="sim-logo-txt">Signal</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#6366f1">Fintech & Banking</div>
+              <div class="sim-title">Next-gen money moves here.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#6366f1;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/signal/screenshots/mobile.png" alt="Signal Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #0b0c22 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #6366f128 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#6366f1"></span>
+              <span class="sim-logo-txt">Signal</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#6366f1">Fintech & Banking</div>
+              <div class="sim-title">Next-gen money moves here.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#6366f1;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>A general category template with a beautiful clock ticking seconds animation.</p>
+                
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social proof counter</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Animated gradient background</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Features & Services grid</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">FAQ accordion</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Entrance animations</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom background image</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Video background support</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Google fonts</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Dynamic progress bar</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Quick contact</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Consent checkbox</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-20" data-template-id="LK-20" data-slug="the-muse" data-number="08" class="template-item" style="--t-accent:#00f2aa;--t-ink:#04150e;">
+            <span id="the-muse" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-the-muse" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-08" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">08</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#00f2aa;color:#00f2aa"></span>
+                    <span>LK-20 · Tech & SaaS</span>
+                  </div>
+                  <h2 class="item-title">The Muse</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/the-muse/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/the-muse/screenshots/desktop.png" alt="The Muse Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">The Muse</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">Tech & SaaS</div>
+              <div class="sim-title">The Muse is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/the-muse/screenshots/tablet.png" alt="The Muse Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">The Muse</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">Tech & SaaS</div>
+              <div class="sim-title">The Muse is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/the-muse/screenshots/mobile.png" alt="The Muse Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #04150e 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #00f2aa28 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#00f2aa"></span>
+              <span class="sim-logo-txt">The Muse</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#00f2aa">Tech & SaaS</div>
+              <div class="sim-title">The Muse is coming soon.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#00f2aa;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>A monogram-driven, editorial coming-soon page with a lines-style countdown and progress bar. A waitlist captures early interest. Great for fashion, media, and premium lifestyle brands.</p>
+                
+                <div class="unique-highlights-box">
+                  <span class="unique-highlights-label">Unique Template Capabilities:</span>
+                  <div class="unique-badge-grid"><span class="unique-badge">★ Responsive Multi-Device</span><span class="unique-badge">★ Instant Lead Capture</span><span class="unique-badge">★ Pre-Launch Countdown</span></div>
+                </div>
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">SEO & social share meta tags</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-07" data-template-id="LK-07" data-slug="vector-labs" data-number="09" class="template-item" style="--t-accent:#38bdf8;--t-ink:#051622;">
+            <span id="vector-labs" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-vector-labs" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-09" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">09</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#38bdf8;color:#38bdf8"></span>
+                    <span>LK-07 · Aerospace & Deep Tech</span>
+                  </div>
+                  <h2 class="item-title">Vector Labs</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/vector-labs/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/vector-labs/screenshots/desktop.png" alt="Vector Labs Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #051622 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #38bdf828 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#38bdf8"></span>
+              <span class="sim-logo-txt">Vector Labs</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#38bdf8">Aerospace & Deep Tech</div>
+              <div class="sim-title">Intelligence, unconstrained.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#38bdf8;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/vector-labs/screenshots/tablet.png" alt="Vector Labs Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #051622 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #38bdf828 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#38bdf8"></span>
+              <span class="sim-logo-txt">Vector Labs</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#38bdf8">Aerospace & Deep Tech</div>
+              <div class="sim-title">Intelligence, unconstrained.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#38bdf8;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/vector-labs/screenshots/mobile.png" alt="Vector Labs Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #051622 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #38bdf828 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#38bdf8"></span>
+              <span class="sim-logo-txt">Vector Labs</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#38bdf8">Aerospace & Deep Tech</div>
+              <div class="sim-title">Intelligence, unconstrained.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#38bdf8;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>A split-layout tech coming-soon page with a segmented countdown and diagonal edge. A waitlist captures early adopters. Ideal for labs, R&D, and deep-tech startups.</p>
+                
+                <div class="unique-highlights-box">
+                  <span class="unique-highlights-label">Unique Template Capabilities:</span>
+                  <div class="unique-badge-grid"><span class="unique-badge">★ Split Layout</span></div>
+                </div>
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Animated gradient background</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Particle & canvas effects</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Features & Services grid</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">FAQ accordion</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Entrance animations</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Video background support</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social proof counter</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Consent checkbox</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Quick contact</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Dynamic progress bar</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Google fonts</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+          <section id="template-LK-08" data-template-id="LK-08" data-slug="new-horizons" data-number="10" class="template-item" style="--t-accent:#ec4899;--t-ink:#200613;">
+            <span id="new-horizons" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-new-horizons" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <span id="template-10" style="position:relative;top:-96px;display:block;visibility:hidden;height:0;margin:0;padding:0"></span>
+            <div class="item-head">
+              <div class="item-head-left">
+                <div class="outline-num">10</div>
+                <div>
+                  <div class="item-meta">
+                    <span class="accent-dot" style="background:#ec4899;color:#ec4899"></span>
+                    <span>LK-08 · Design Studio & Agency</span>
+                  </div>
+                  <h2 class="item-title">New Horizons</h2>
+                </div>
+              </div>
+              <div class="item-actions">
+                <span class="item-category-tag tier-basic">Basic</span>
+                <span class="item-price-tag">$30</span>
+                <a href="templates/new-horizons/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn">
+                  <span>View Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="frame-lap">
+                <div class="lap-lid"><div class="lap-screen"><div class="screen-inner"><img src="templates/new-horizons/screenshots/desktop.png" alt="New Horizons Desktop" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #200613 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #ec489928 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#ec4899"></span>
+              <span class="sim-logo-txt">New Horizons</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#ec4899">Design Studio & Agency</div>
+              <div class="sim-title">We make brands impossible to ignore.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#ec4899;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+                <div class="lap-base"><div class="lap-notch"></div></div>
+              </div>
+              <div class="frame-tab">
+                <div class="tab-bz"><div class="tab-screen"><div class="screen-inner"><img src="templates/new-horizons/screenshots/tablet.png" alt="New Horizons Tablet" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #200613 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #ec489928 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#ec4899"></span>
+              <span class="sim-logo-txt">New Horizons</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#ec4899">Design Studio & Agency</div>
+              <div class="sim-title">We make brands impossible to ignore.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#ec4899;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+              <div class="frame-ph">
+                <div class="ph-bz"><div class="ph-screen"><div class="screen-inner"><img src="templates/new-horizons/screenshots/mobile.png" alt="New Horizons Mobile" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="sim-screen" style="display:none;background:linear-gradient(145deg, #200613 0%, #080809 100%)">
+            <div class="sim-glow" style="background:radial-gradient(circle, #ec489928 0%, transparent 65%)"></div>
+            <div class="sim-top">
+              <span class="sim-logo-dot" style="background:#ec4899"></span>
+              <span class="sim-logo-txt">New Horizons</span>
+            </div>
+            <div class="sim-center">
+              <div class="sim-kicker" style="color:#ec4899">Design Studio & Agency</div>
+              <div class="sim-title">We make brands impossible to ignore.</div>
+              <div class="sim-timer">
+                <div class="sim-box"><div class="sim-val">14</div><div class="sim-lbl">D</div></div>
+                <div class="sim-box"><div class="sim-val">08</div><div class="sim-lbl">H</div></div>
+                <div class="sim-box"><div class="sim-val">45</div><div class="sim-lbl">M</div></div>
+                <div class="sim-box"><div class="sim-val">30</div><div class="sim-lbl">S</div></div>
+              </div>
+              <div class="sim-form">
+                <span class="sim-input">Enter your email</span>
+                <span class="sim-btn" style="background:#ec4899;color:#080809">Notify Me</span>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+              </div>
+            </div>
+
+            <div class="item-body ">
+              <div class="item-desc-col">
+                <p>Electric purple chromatic aberration, kinetic typography, and portfolio teaser frames built for award-winning digital creators and creative directors.</p>
+                
+                <div class="device-tags">
+                  <span class="device-tag">Desktop 16:10</span>
+                  <span class="device-tag">Tablet 3:4</span>
+                  <span class="device-tag">Mobile 9:19.5</span>
+                </div>
+              </div>
+              
+            <div class="item-features-col">
+              <div class="features-head">
+                <div class="features-head-title">
+                  <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span>Included Capabilities</span>
+                </div>
+                <span class="features-badge-tag">Ready to Deploy</span>
+              </div>
+              <div class="features-grid">
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Live countdown timer</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Email subscription & waitlist</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social proof counter</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Social media links</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom brand logo & mark</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Animated gradient background</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Entrance animations</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Google fonts</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Responsive multi-device layout</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Image & media gallery preview</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Add to calendar buttons</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Custom background image</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Features & Services grid</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Consent checkbox</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Video background support</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">FAQ accordion</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Dynamic progress bar</span>
+              </div>
+            
+              <div class="feat-item">
+                <div class="feat-check"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg></div>
+                <span class="feat-name">Quick contact</span>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+          </section>
+        
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta-box">
+      <h2>Need a tailored coming-soon page?</h2>
+      <p>Get your custom launch page configured, branded, and delivered fast via Fiverr.</p>
+      <a href="https://www.fiverr.com/aeronaughtycal/set-up-shopify-store-coming-soon-page" target="_blank" rel="noopener noreferrer" class="cta-btn">Order on Fiverr ↗</a>
+      <div class="footer-guarantees">
+        <span class="guarantee-pill"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg><span>24–48h Delivery</span></span><span class="guarantee-pill"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg><span>100% Responsive Design</span></span><span class="guarantee-pill"><svg viewBox="0 0 14 14"><polyline points="3 7.2 5.5 9.6 10.8 4.2"></polyline></svg><span>Unlimited Revisions</span></span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>LaunchKit · Premium Launch Page Studio</span>
+      <span>© 2026 LaunchKit. Commercial License.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  <span>Top</span>
+</button>
+
+<script>
+function scrollToTemplate(tid, e) {
+  if (e) {
+    if (typeof e.preventDefault === "function") e.preventDefault();
+    if (typeof e.stopPropagation === "function") e.stopPropagation();
+  }
+  if (!tid) return;
+
+  const rawId = String(tid).replace(/^#/, "").replace(/^template-/, "");
+  const el = document.getElementById("template-" + rawId)
+    || document.getElementById("template-" + tid)
+    || document.querySelector("[data-template-id='" + tid + "']")
+    || document.querySelector("[data-template-id='" + rawId + "']")
+    || document.querySelector("[data-slug='" + rawId + "']")
+    || document.getElementById(rawId);
+
+  if (!el) return;
+
+  const header = document.querySelector(".site-header");
+  const headerHeight = header ? header.offsetHeight : 76;
+  const targetY = el.getBoundingClientRect().top + window.pageYOffset - headerHeight - 16;
+
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: "smooth"
+  });
+
+  try {
+    history.replaceState(null, "", "#template-" + rawId);
+  } catch (err) {}
+
+  el.classList.remove("highlight-target-pulse");
+  void el.offsetWidth;
+  el.classList.add("highlight-target-pulse");
+  setTimeout(() => el.classList.remove("highlight-target-pulse"), 1800);
+}
+
+// Window global for iframe parent communication
+window.scrollToTemplate = scrollToTemplate;
+
+window.addEventListener("hashchange", () => {
+  if (window.location.hash) {
+    const hash = window.location.hash.substring(1);
+    scrollToTemplate(hash);
+  }
+});
+
+function checkInitialHash() {
+  if (window.location.hash) {
+    const hash = window.location.hash.substring(1);
+    setTimeout(() => scrollToTemplate(hash), 250);
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", checkInitialHash);
+} else {
+  checkInitialHash();
+}
+
+window.addEventListener("scroll", () => {
+  const btt = document.getElementById("back-to-top");
+  if (btt) {
+    if (window.scrollY > 400) btt.classList.add("visible");
+    else btt.classList.remove("visible");
+  }
+}, { passive: true });
+
+// --- Private Visitor Telemetry Engine (Runs silently, owner-only visibility) ---
+(function initVisitorTracking() {
+  const pageName = "index.html";
+  const now = new Date();
+  
+  let data = null;
+  try {
+    const raw = localStorage.getItem("shopifykit_analytics");
+    if (raw) data = JSON.parse(raw);
+  } catch(e) {}
+  
+  if (!data || typeof data !== "object") {
+    data = {
+      totalVisits: 0,
+      uniqueVisits: 0,
+      pages: { "index.html": 0, "standard.html": 0, "premium.html": 0 },
+      lastVisit: null,
+      history: []
+    };
+  }
+  if (!data.pages) data.pages = {};
+  if (!data.pages[pageName]) data.pages[pageName] = 0;
+
+  // Session deduplication
+  let isNewSession = false;
+  try {
+    if (!sessionStorage.getItem("lk_active_session")) {
+      isNewSession = true;
+      sessionStorage.setItem("lk_active_session", "session_" + Date.now());
+    }
+  } catch(e) {
+    isNewSession = true;
+  }
+
+  data.totalVisits = (data.totalVisits || 0) + 1;
+  data.pages[pageName] = (data.pages[pageName] || 0) + 1;
+  if (isNewSession) {
+    data.uniqueVisits = (data.uniqueVisits || 0) + 1;
+  }
+  data.lastVisit = now.toISOString();
+
+  try {
+    localStorage.setItem("shopifykit_analytics", JSON.stringify(data));
+  } catch(e) {}
+
+  // Sync to local studio backend if active
+  try {
+    fetch("/api/visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ page: pageName, timestamp: data.lastVisit, isNewSession: isNewSession })
+    }).catch(() => {});
+  } catch(e) {}
+
+  // Owner View Check
+  function isOwnerView() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("stats") || params.has("admin") || params.has("owner") || window.location.hash === "#stats") {
+        return true;
+      }
+      if (localStorage.getItem("shopifykit_owner_mode") === "true") {
+        return true;
+      }
+    } catch(e) {}
+    return false;
+  }
+
+  function updateHudDisplay() {
+    const hud = document.getElementById("lk-owner-hud");
+    if (!hud) return;
+    const totEl = document.getElementById("hud-total-visits");
+    const pgEl = document.getElementById("hud-page-visits");
+    const unqEl = document.getElementById("hud-unique-visits");
+    const lstEl = document.getElementById("hud-last-visit");
+
+    if (totEl) totEl.textContent = data.totalVisits || 0;
+    if (pgEl) pgEl.textContent = data.pages[pageName] || 0;
+    if (unqEl) unqEl.textContent = data.uniqueVisits || 0;
+    if (lstEl) lstEl.textContent = "Last: " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  window.toggleOwnerHud = function(forceState) {
+    const hud = document.getElementById("lk-owner-hud");
+    if (!hud) return;
+    const isVisible = hud.style.display === "block";
+    const nextState = typeof forceState === "boolean" ? forceState : !isVisible;
+    hud.style.display = nextState ? "block" : "none";
+    if (nextState) {
+      updateHudDisplay();
+      try { localStorage.setItem("shopifykit_owner_mode", "true"); } catch(e) {}
+    }
+  };
+
+  // Keyboard shortcut Ctrl+Shift+V or Cmd+Shift+V
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "V" || e.key === "v")) {
+      e.preventDefault();
+      window.toggleOwnerHud();
+    }
+  });
+
+  if (isOwnerView()) {
+    setTimeout(() => {
+      window.toggleOwnerHud(true);
+    }, 250);
+  }
+})();
+</script>
+
+
+  <!-- Private Owner Analytics HUD (Only visible to you) -->
+  <div id="lk-owner-hud" class="lk-owner-hud" aria-hidden="true">
+    <div class="lk-hud-header">
+      <div class="lk-hud-title">
+        <span class="lk-hud-dot"></span>
+        <span>Private Analytics HUD</span>
+        <span class="lk-hud-badge">Owner Only</span>
+      </div>
+      <button type="button" class="lk-hud-close" onclick="toggleOwnerHud(false)" title="Hide HUD">✕</button>
+    </div>
+    <div class="lk-hud-stats">
+      <div class="lk-hud-stat">
+        <span class="lk-hud-stat-num" id="hud-total-visits">0</span>
+        <span class="lk-hud-stat-lbl">Total Visits</span>
+      </div>
+      <div class="lk-hud-stat">
+        <span class="lk-hud-stat-num" id="hud-page-visits">0</span>
+        <span class="lk-hud-stat-lbl">This Page</span>
+      </div>
+      <div class="lk-hud-stat">
+        <span class="lk-hud-stat-num" id="hud-unique-visits">0</span>
+        <span class="lk-hud-stat-lbl">Unique</span>
+      </div>
+    </div>
+    <div class="lk-hud-footer">
+      <span id="hud-last-visit">Last: Just now</span>
+      <a href="launchkit-editor.html" class="lk-hud-editor-link">Editor Studio ↗</a>
+    </div>
+  </div>
+</body>
+</html>

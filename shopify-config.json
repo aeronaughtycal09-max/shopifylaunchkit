@@ -1,0 +1,164 @@
+{
+  "site": {
+    "title": "LaunchKit — Premium Coming Soon Page Showcase",
+    "brand": "LaunchKit",
+    "badge": "STUDIO",
+    "logoImage": "",
+    "navLinks": {
+      "filters": "Filters",
+      "directory": "Directory",
+      "templates": "Templates",
+      "howToOrder": "How to order"
+    },
+    "kicker": "Coming Soon Portfolio",
+    "headline": "Launch pages that make the wait worth it.",
+    "description": "Premium, fully responsive coming-soon pages — each one tailored with your logo, imagery, launch date and links. Explore the collection and open any live demo.",
+    "fiverrUrl": "https://www.fiverr.com/aeronaughtycal/set-up-shopify-store-coming-soon-page",
+    "fiverrLabel": "Order on Fiverr ↗",
+    "stats": [],
+    "footer": {
+      "brand": "LaunchKit · Premium Launch Page Studio",
+      "headline": "Need a tailored coming-soon page?",
+      "sub": "Get your custom launch page configured, branded, and delivered fast via Fiverr.",
+      "fiverrLabel": "Order on Fiverr ↗",
+      "fiverrUrl": "https://www.fiverr.com/aeronaughtycal/set-up-shopify-store-coming-soon-page",
+      "guarantees": [
+        "24–48h Delivery",
+        "100% Responsive Design",
+        "Unlimited Revisions"
+      ],
+      "copyright": ""
+    },
+    "heroOfferings": [
+      {
+        "id": "feat-1",
+        "title": "High-Conversion Waitlists",
+        "desc": "Clean lead capture forms with instant confirmation, live counter badges, and early-access incentive triggers.",
+        "color": "#00f2aa",
+        "icon": "activity"
+      },
+      {
+        "id": "feat-2",
+        "title": "Multi-Device Precision",
+        "desc": "Pixel-perfect responsive architecture calibrated across desktop (16:10), tablet (3:4), and mobile (9:19.5).",
+        "color": "#38bdf8",
+        "icon": "monitor"
+      },
+      {
+        "id": "feat-3",
+        "title": "Cinematic Aesthetics",
+        "desc": "Luminous dark-mode noir aesthetic featuring overlays, full-screen video background, animations and gradients.",
+        "color": "#ffd166",
+        "icon": "star"
+      },
+      {
+        "id": "feat-4",
+        "title": "Pre-Launch Urgency",
+        "desc": "Precision real-time countdown timers, \"Add to Calendar\" (Google/iCal), and interactive capability grids.",
+        "color": "#c084fc",
+        "icon": "clock"
+      },
+      {
+        "id": "feat-5",
+        "title": "Sub-0.1s Pure Performance",
+        "desc": "Zero heavy frameworks. Pure lightweight vanilla HTML, CSS, and JS for maximum 100/100 Lighthouse performance.",
+        "color": "#fb7185",
+        "icon": "zap"
+      },
+      {
+        "id": "feat-6",
+        "title": "Turnkey Fiverr Delivery",
+        "desc": "Fast 24–48h custom configuration on Fiverr: branded with your logo, color palette, custom domain, and copy.",
+        "color": "#34d399",
+        "icon": "user-check"
+      },
+      {
+        "id": "feat-1796238700035",
+        "title": "Out-of-the box features",
+        "desc": "Equipped with out of the box features including social proof counter, add to calendar buttons and quick contact, the pages are worth the wait",
+        "color": "#00f2aa",
+        "icon": "layers"
+      },
+      {
+        "id": "feat-1796238885486",
+        "title": "Interactive and Dynamic",
+        "desc": "Checkout our premium templates to check some interactive and dynamic features including prebook, hotspots and unique style layouts that will make your visitors to love at first sight.",
+        "color": "#00f2aa",
+        "icon": "sparkles"
+      }
+    ]
+  },
+  "theme": {
+    "bg": "#080809",
+    "surface": "#111114",
+    "text": "#ffffff",
+    "muted": "#888891",
+    "dim": "#52525b",
+    "border": "rgba(255, 255, 255, 0.08)",
+    "accent": "#00f2aa",
+    "fontHeading": "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif",
+    "fontHeadingName": "Inter / Modern Sans",
+    "fontBody": "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif",
+    "fontBodyName": "Inter",
+    "heroSize": "3.8rem",
+    "titleSize": "2.8rem",
+    "bodySize": "16px",
+    "buttonRadius": "999px",
+    "glowIntensity": 0.85,
+    "showOutlineNumbers": true,
+    "enableParallax": true,
+    "filterLogic": "AND"
+  },
+  "tierCategories": [
+    "Basic",
+    "Standard",
+    "Premium"
+  ],
+  "tierDetails": {
+    "Basic": {
+      "price": "$30",
+      "priceSubtext": "per template",
+      "badge": "TIER 01 · ESSENTIAL LAUNCH",
+      "title": "Basic Launch Kits",
+      "description": "Lightweight, laser-focused coming soon pages built for instant deployment. Ideal for domain parking, pre-seed startups, and solo creators needing a high-converting waitlist live in minutes.",
+      "features": [
+        "Responsive multi-device layout",
+        "Live countdown timer",
+        "Email subscription & waitlist",
+        "SEO & social share meta tags",
+        "Custom brand logo & mark",
+        "Social media links",
+        "Google fonts"
+      ]
+    },
+    "Standard": {
+      "price": "$40",
+      "priceSubtext": "per template",
+      "badge": "TIER 02 · MOST POPULAR",
+      "title": "Standard Launch Kits",
+      "description": "Feature-packed, engaging pre-launch experiences designed to build massive momentum. Includes dynamic background animations, elegant layouts, and other engaging hooks that will visitors.",
+      "features": [
+        "Animated backgrounds",
+        "Add to calendar buttons",
+        "Quick Contact",
+        "Features & Services grid",
+        "Social proof counter",
+        "Font Awesome Icons"
+      ]
+    },
+    "Premium": {
+      "price": "$50",
+      "priceSubtext": "per template",
+      "badge": "TIER 03 · ADVANCED",
+      "title": "Premium Launch Kits",
+      "description": "Cutting-edge, highly interactive flagship launch templates engineered for venture-backed startups and major product debuts. Complete with effects, video backgrounds, unique layouts and custom webhook integrations.",
+      "features": [
+        "Unique layouts",
+        "Interactive Features",
+        "Dynamic Progress bar",
+        "Interactive image hotspots",
+        "Prebook & Hotspots"
+      ]
+    }
+  }
+}
